@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio LetsGo Pro v7.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0F;
+            color: #e2e8f0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #dc2626;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: flex;
+        }
+
+        .btn-active {
+            color: #dc2626 !important;
+        }
+        
+        .btn-active .icon-container {
+            background-color: rgba(220, 38, 38, 0.1);
+            box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.2);
+        }
+
+        .marquee {
+            white-space: nowrap;
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="h-[100dvh] w-full flex flex-col items-center justify-between relative">
+
+    <audio id="radioAudio" src="https://stream.zeno.fm/8sqw9xpbufvtv" crossorigin="anonymous"></audio>
+
+    <!-- --- BACKGROUND ART --- -->
+    <div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-red-950/20 to-[#0A0A0F]"></div>
+        <img src="https://i.ibb.co/n8kgnmcP/logo-oficial.jpg" alt="BG" class="w-full h-full object-cover grayscale">
+    </div>
+
+    <!-- --- HEADER --- -->
+    <header class="h-20 w-full flex items-center px-4 md:px-8 border-b border-white/5 bg-slate-900/40 backdrop-blur-md z-20">
+        <div class="flex-1 flex items-center">
+            <div class="w-12 h-12 rounded-full ring-2 ring-red-600/50 p-0.5 overflow-hidden shadow-lg shadow-red-600/20 relative">
+                <img id="headerUserPhoto" src="https://i.ibb.co/n8kgnmcP/logo-oficial.jpg" class="w-full h-full object-cover rounded-full">
+            </div>
+            <div class="ml-4 hidden sm:block">
+                <div class="text-[10px] uppercase tracking-widest text-red-500 font-bold flex items-center gap-1">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    Sessão Segura
+                </div>
+                <p id="headerNickname" class="text-xs font-bold text-white uppercase tracking-tight">Ouvinte</p>
+            </div>
+        </div>
+
+        <div class="flex-grow text-center">
+            <h1 class="text-xl md:text-3xl font-black tracking-tighter text-white drop-shadow-md uppercase italic">
+                Radio LetsGo <span class="text-red-600 underline underline-offset-4 decoration-1">Pro</span>
+            </h1>
+        </div>
+
+        <div class="flex-1 hidden md:flex justify-end gap-3">
+            <div class="bg-slate-800/80 px-3 py-1.5 rounded-md border border-white/10 flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></div>
+                <span class="text-[11px] font-mono font-medium text-slate-300">BITRATE ALTO v7.0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- MAIN CONTENT AREA --- -->
+    <div class="flex-1 w-full max-w-4xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-6 p-4 z-10 relative overflow-hidden">
+        
+        <!-- LEFT ADS (Desktop) -->
+        <div class="hidden xl:flex w-64 flex-col gap-4">
+            <div class="bg-slate-900/50 border border-white/5 p-6 rounded-3xl backdrop-blur-sm shadow-xl hover:-translate-y-1 transition-transform">
+               <div class="flex justify-between items-start mb-3">
+                  <span class="text-[9px] bg-white/10 px-1.5 py-0.5 rounded text-white/60 tracking-wider uppercase">Promoção</span>
+                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-white/20"></i>
+               </div>
+               <h3 class="text-sm font-bold text-white mb-2 uppercase">Mercado Livre VIP</h3>
+               <p class="text-xs text-slate-400 leading-relaxed mb-4">Aproveite as melhores ofertas premium da plataforma.</p>
+               <a href="https://meli.la/1gjezpb" target="_blank" class="w-full bg-[#FFE600] text-black text-[10px] font-black py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-[#FFD700] transition-colors shadow-lg shadow-yellow-900/20">
+                  COMPRAR AGORA
+               </a>
+            </div>
+            
+            <div class="bg-slate-900/50 border border-white/5 p-6 rounded-3xl backdrop-blur-sm shadow-xl hover:-translate-y-1 transition-transform">
+               <div class="flex justify-between items-start mb-3">
+                  <span class="text-[9px] bg-white/10 px-1.5 py-0.5 rounded text-white/60 tracking-wider uppercase">Loja</span>
+                  <i data-lucide="video" class="w-3.5 h-3.5 text-white/20"></i>
+               </div>
+               <h3 class="text-sm font-bold text-white mb-2 uppercase">Tiktok Shop Sacrah</h3>
+               <p class="text-xs text-slate-400 leading-relaxed mb-4">Produtos exclusivos e as melhores tendências agora no TikTok Shop.</p>
+               <a href="https://vt.tiktok.com/ZS9NkbfKDPhbw-AyMQH/" target="_blank" class="w-full bg-white text-black text-[10px] font-black py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors shadow-lg shadow-white/10">
+                  COMPRAR NO TIKTOK
+               </a>
+            </div>
+        </div>
+
+        <!-- CENTER PLAYER -->
+        <div id="tab-home" class="tab-content active flex-1 flex flex-col items-center justify-center h-full max-w-md w-full overflow-y-auto scrollbar-hide py-6 sm:py-10">
+            <div id="playBtn" class="group relative cursor-pointer transition-transform active:scale-95">
+                <div id="radialGlow" class="absolute -inset-20 bg-red-600/10 blur-[100px] rounded-full opacity-0 transition-opacity duration-700"></div>
+                
+                <div id="playerRing" class="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-white/10 p-2 shadow-[0_0_60px_rgba(220,38,38,0.15)] bg-slate-900 relative transition-all duration-700">
+                    <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-950/80 to-slate-900/40 z-10"></div>
+                        <img id="playerCover" src="https://i.ibb.co/n8kgnmcP/logo-oficial.jpg" class="absolute inset-0 w-full h-full object-cover transition-all duration-1000 brightness-[0.2] grayscale">
+                        
+                        <div class="absolute inset-0 flex flex-col items-center justify-center z-20">
+                            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-slate-950 shadow-2xl hover:scale-105 transition-transform">
+                                <i id="playIcon" data-lucide="play" class="w-8 h-8 ml-1"></i>
+                            </div>
+                            <p id="statusText" class="mt-10 text-[10px] font-bold text-red-600 tracking-[0.4em] flex items-center gap-2 opacity-50">
+                                <span id="statusDot" class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                STREAM EM ESPERA
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Track Info -->
+            <div class="w-full mt-10 mb-[-30px] flex flex-col items-center">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></div>
+                    <span class="text-[10px] font-black tracking-[0.3em] text-slate-500 uppercase">Sintonizado</span>
+                </div>
+                <div class="w-full overflow-hidden relative h-6">
+                    <div class="marquee text-sm font-black italic text-white uppercase tracking-tighter">
+                        SACRAH PULSAR LIVE • BITRATE 320KBPS • CRIPTOGRAFADO #01 • STUDIO SACRA DIGITAL
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizer -->
+            <div class="w-full h-24 sm:h-32 mt-12 overflow-hidden rounded-3xl border border-white/5 bg-slate-900/30 backdrop-blur-sm shadow-inner relative">
+                <canvas id="visualizer" class="w-full h-full"></canvas>
+            </div>
+
+            <!-- Volume -->
+            <div class="w-full mt-4 flex items-center justify-center gap-4 bg-slate-900/40 px-6 py-3 rounded-2xl border border-white/5 backdrop-blur-sm max-w-sm">
+                <button id="muteBtn" class="p-2 bg-white/5 rounded-lg border border-white/5 text-slate-400 hover:text-red-500 transition-all shadow-md">
+                    <i id="volumeIcon" data-lucide="volume-2" class="w-4.5 h-4.5"></i>
+                </button>
+                <div class="flex-1 h-1.5 bg-slate-800 rounded-full relative overflow-hidden">
+                    <div id="volumeFill" class="absolute top-0 left-0 h-full bg-red-600 rounded-full" style="width: 70%"></div>
+                    <input id="volumeSlider" type="range" min="0" max="100" value="70" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                </div>
+                <span id="volumeValue" class="text-[9px] font-black text-slate-500 w-8 text-right font-mono">70%</span>
+            </div>
+
+            <!-- Support -->
+            <div class="mt-12 group cursor-pointer flex flex-col items-center gap-4 bg-slate-900/50 border border-dashed border-white/10 p-8 rounded-[2rem] hover:border-red-600/50 transition-all max-w-sm w-full mx-auto text-center">
+                <div class="w-12 h-12 bg-red-600/10 rounded-full flex items-center justify-center text-red-500 group-hover:scale-110 transition-transform">
+                    <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-2">Apoie o Artista</h4>
+                    <p class="text-[11px] text-slate-400 mb-6 uppercase tracking-widest leading-relaxed">Doações mantêm este stream independente e criptografado.</p>
+                    <a href="https://mpago.la/1CYznqQ" target="_blank" class="w-full py-4 bg-red-600 hover:bg-red-500 text-white font-bold rounded-2xl shadow-lg shadow-red-900/20 transition-all text-xs uppercase tracking-widest flex items-center justify-center">
+                        Enviar Doação (PIX)
+                    </a>
+                    <div class="w-full flex flex-col gap-2 mt-4">
+                        <a href="https://meli.la/1gjezpb" target="_blank" class="w-full py-3 bg-[#FFE600] text-black font-black rounded-xl shadow-md hover:bg-[#FFD700] transition-all text-[10px] uppercase tracking-widest flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> MERCADO LIVRE VIP
+                        </a>
+                        <a href="https://vt.tiktok.com/ZS9NkbfKDPhbw-AyMQH/" target="_blank" class="w-full py-3 bg-white text-black font-black rounded-xl shadow-md hover:bg-zinc-200 transition-all text-[10px] uppercase tracking-widest flex items-center justify-center gap-2">
+                            <i data-lucide="video" class="w-3.5 h-3.5"></i> TIKTOK SHOP SACRAH
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOCUTOR TAB -->
+        <div id="tab-locutor" class="tab-content flex-1 flex flex-col items-center justify-center h-full max-w-md w-full overflow-y-auto scrollbar-hide py-10">
+            <div class="w-full">
+                <h3 class="text-3xl font-black italic mb-6 tracking-tighter text-white">DADOS DO LOCUTOR</h3>
+                <div class="bg-slate-900/50 border border-white/5 p-6 rounded-3xl flex items-center gap-6">
+                   <div class="w-20 h-20 rounded-2xl bg-slate-800 overflow-hidden relative">
+                      <img src="https://i.ibb.co/n8kgnmcP/logo-oficial.jpg" class="w-full h-full object-cover">
+                   </div>
+                   <div>
+                      <p class="text-red-500 text-[10px] font-black uppercase tracking-widest">DIRETOR GERAL</p>
+                      <h4 class="text-xl font-black italic text-white uppercase">JS SACRAH</h4>
+                      <p class="text-xs text-slate-500">Ao vivo do estúdio criptografado #01</p>
+                   </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OUVINTES TAB -->
+        <div id="tab-ouvintes" class="tab-content flex-1 flex flex-col items-center justify-center h-full max-w-md w-full overflow-y-auto scrollbar-hide py-10">
+            <div class="w-full">
+                <h3 class="text-3xl font-black italic mb-6 tracking-tighter text-white">OUVINTES</h3>
+                <div id="listenersGrid" class="grid grid-cols-2 gap-4">
+                    <!-- Dynamic Listeners -->
+                </div>
+            </div>
+        </div>
+
+        <!-- CONFIG TAB -->
+        <div id="tab-config" class="tab-content flex-1 flex flex-col items-center justify-center h-full max-w-md w-full overflow-y-auto scrollbar-hide py-10">
+            <div class="w-full text-center max-w-sm">
+                <div class="bg-slate-900/50 border border-white/5 p-8 rounded-[2rem] shadow-2xl">
+                   <div class="w-20 h-20 rounded-full bg-slate-800 mx-auto mb-4 border-2 border-red-600/30 overflow-hidden relative">
+                      <img id="configUserPhoto" src="" class="w-full h-full object-cover">
+                   </div>
+                   <h4 id="configNickname" class="text-xl font-bold text-white mb-8 tracking-tight">Visitante</h4>
+                   <button onclick="logout()" class="w-full py-3 bg-white/5 border border-white/10 text-slate-400 hover:text-red-500 rounded-xl transition-all text-[10px] font-black uppercase tracking-widest">
+                     Desconectar Sessão
+                   </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT CHAT (Desktop) -->
+        <div class="hidden lg:flex flex-col w-80 h-[560px] bg-slate-900/50 backdrop-blur-sm rounded-3xl border border-white/5 overflow-hidden shadow-2xl shrink-0">
+           <div class="p-5 border-b border-white/5 bg-white/5 flex justify-between items-center">
+              <a href="https://wa.me/message/3IQTUCLVUNOEF1" target="_blank" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                 <i data-lucide="radio" class="w-4 h-4 text-red-600"></i>
+                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Global Chat</span>
+              </a>
+              <span class="px-2 py-0.5 rounded-full bg-red-600/20 text-red-500 text-[10px] border border-red-600/30">LIVE</span>
+           </div>
+
+           <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-hide">
+              <div class="h-full flex flex-col items-center justify-center text-center p-6 opacity-30">
+                 <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Chat secure channel active. No logs found.</p>
+              </div>
+           </div>
+
+           <div class="p-4 bg-slate-950/50 border-t border-white/5">
+              <div class="relative">
+                 <input id="chatInput" type="text" placeholder="Digite sua mensagem segura..." class="w-full bg-slate-950 border border-white/10 rounded-xl py-3 px-4 pr-12 text-xs focus:outline-none focus:border-red-600 transition-all font-medium text-slate-300 placeholder:text-slate-600">
+                 <button onclick="sendChatMessage()" class="absolute right-2 top-2 p-1.5 text-red-500 bg-red-500/10 rounded-md hover:bg-red-500/20 transition-colors">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                 </button>
+              </div>
+           </div>
+        </div>
+    </div>
+
+    <!-- --- FOOTER --- -->
+    <footer class="h-24 w-full bg-slate-950/80 backdrop-blur-xl border-t border-white/5 z-30 flex items-center justify-center px-4 md:px-12">
+        <ul class="flex items-center justify-between w-full max-w-4xl">
+           <li>
+            <button onclick="switchTab('home')" class="nav-btn btn-active flex flex-col items-center gap-1 group transition-colors text-slate-500" data-tab="home">
+              <div class="icon-container p-3 rounded-xl transition-all">
+                <i data-lucide="home" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[9px] font-bold tracking-tighter uppercase">Início</span>
+            </button>
+          </li>
+          <li>
+            <button onclick="window.open('https://wa.me/message/3IQTUCLVUNOEF1', '_blank')" class="flex flex-col items-center gap-1 group transition-colors text-slate-500 hover:text-slate-300">
+              <div class="p-3 rounded-xl transition-all">
+                <i data-lucide="phone-call" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[9px] font-bold tracking-tighter uppercase">Fone</span>
+            </button>
+          </li>
+          <li>
+            <button onclick="switchTab('locutor')" class="nav-btn flex flex-col items-center gap-1 group transition-colors text-slate-500 hover:text-slate-300" data-tab="locutor">
+              <div class="icon-container p-3 rounded-xl transition-all">
+                <i data-lucide="mic-2" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[9px] font-bold tracking-tighter uppercase">Locutor</span>
+            </button>
+          </li>
+          <li>
+            <button onclick="switchTab('ouvintes')" class="nav-btn flex flex-col items-center gap-1 group transition-colors text-slate-500 hover:text-slate-300" data-tab="ouvintes">
+              <div class="icon-container p-3 rounded-xl transition-all">
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[9px] font-bold tracking-tighter uppercase">Ouvintes</span>
+            </button>
+          </li>
+          <li>
+            <button onclick="switchTab('config')" class="nav-btn flex flex-col items-center gap-1 group transition-colors text-slate-500 hover:text-slate-300" data-tab="config">
+              <div class="icon-container p-3 rounded-xl transition-all">
+                <i data-lucide="settings" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[9px] font-bold tracking-tighter uppercase">Config</span>
+            </button>
+          </li>
+        </ul>
+    </footer>
+
+    <!-- REGISTRATION OVERLAY -->
+    <div id="regOverlay" class="fixed inset-0 z-[100] bg-[#0A0A0F]/98 backdrop-blur-2xl flex items-center justify-center p-6 hidden">
+        <div class="w-full max-w-sm bg-slate-900/90 border border-white/10 rounded-[2rem] p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl">
+           <div class="absolute -top-24 -left-24 w-48 h-48 bg-red-500/10 blur-3xl rounded-full"></div>
+           <div class="relative z-10">
+              <div class="w-20 h-20 bg-gradient-to-br from-red-600 to-slate-900 rounded-3xl mx-auto mb-8 flex items-center justify-center shadow-2xl shadow-red-600/30 ring-2 ring-red-500/20">
+                 <i data-lucide="radio" class="text-white w-10 h-10"></i>
+              </div>
+              <h2 class="text-3xl font-black italic text-center mb-2 tracking-tighter text-white uppercase">Bem-Vindo</h2>
+              <p class="text-red-500 text-center text-[10px] font-bold uppercase tracking-[0.2em] mb-10">Sacrah Pulsar 7.0 Digital</p>
+              
+              <form id="regForm" class="space-y-6">
+                 <div class="flex flex-col items-center mb-6">
+                    <label class="w-24 h-24 rounded-3xl bg-slate-950 border-2 border-white/5 overflow-hidden flex items-center justify-center relative group cursor-pointer hover:border-red-600 transition-all">
+                       <input id="photoInput" type="file" accept="image/*" class="hidden">
+                       <img id="previewPhoto" src="https://i.ibb.co/n8kgnmcP/logo-oficial.jpg" class="absolute inset-0 w-full h-full object-cover">
+                       <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                          <i data-lucide="camera" class="text-white w-6 h-6"></i>
+                       </div>
+                    </label>
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-3">Assinatura de Identidade</p>
+                 </div>
+
+                 <input id="nickInput" required type="text" placeholder="INSIRA SEU ID DE ACESSO" class="w-full bg-slate-950 border border-white/5 rounded-2xl py-4 px-6 text-sm focus:outline-none focus:border-red-600 transition-all font-bold placeholder:text-slate-700 uppercase text-white shadow-inner">
+                 <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-5 rounded-2xl shadow-lg shadow-red-900/20 transition-all uppercase tracking-[0.2em] text-xs">
+                    ESTABELECER CONEXÃO
+                 </button>
+              </form>
+           </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONSTANTS & STATE ---
+        const radioUrl = "https://stream.zeno.fm/8sqw9xpbufvtv";
+        let isPlaying = false;
+        let isMuted = false;
+        let volume = 70;
+        let user = null;
+        let audioCtx, analyser, dataArray, animationId;
+        const messages = [];
+
+        // --- DOM ELEMENTS ---
+        const audio = document.getElementById('radioAudio');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const statusText = document.getElementById('statusText');
+        const statusDot = document.getElementById('statusDot');
+        const radialGlow = document.getElementById('radialGlow');
+        const playerCover = document.getElementById('playerCover');
+        const playerRing = document.getElementById('playerRing');
+        const visualizer = document.getElementById('visualizer');
+        const ctx = visualizer.getContext('2d');
+        const muteBtn = document.getElementById('muteBtn');
+        const volumeIcon = document.getElementById('volumeIcon');
+        const volumeFill = document.getElementById('volumeFill');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeValue = document.getElementById('volumeValue');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        
+        // --- INITIALIZATION ---
+        window.addEventListener('load', () => {
+            lucide.createIcons();
+            loadUser();
+            initListeners();
+            resizeCanvas();
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function loadUser() {
+            const saved = localStorage.getItem('radio_v7_profile');
+            if (saved) {
+                user = JSON.parse(saved);
+                applyUser();
+            } else {
+                document.getElementById('regOverlay').classList.remove('hidden');
+            }
+        }
+
+        function applyUser() {
+            document.getElementById('headerNickname').innerText = user.nickname;
+            document.getElementById('headerUserPhoto').src = user.photo;
+            document.getElementById('configNickname').innerText = user.nickname;
+            document.getElementById('configUserPhoto').src = user.photo;
+        }
+
+        function initListeners() {
+            const grid = document.getElementById('listenersGrid');
+            for(let i=1; i<=4; i++) {
+                const div = document.createElement('div');
+                div.className = "bg-slate-900/50 border border-white/5 p-4 rounded-2xl flex items-center gap-3";
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-slate-800 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/listen_${i}/100" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-[10px] font-bold text-slate-400">ANON_USER_${i}00</span>
+                `;
+                grid.appendChild(div);
+            }
+        }
+
+        // --- PLAYER LOGIC ---
+        playBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    updatePlayerUI();
+                    startVisualizer();
+                }).catch(e => console.error("Error playing:", e));
+            } else {
+                audio.pause();
+                isPlaying = false;
+                updatePlayerUI();
+            }
+        });
+
+        function updatePlayerUI() {
+            if (isPlaying) {
+                playIcon.setAttribute('data-lucide', 'pause');
+                statusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-600 shadow-[0_0_10px_rgba(220,38,38,1)]"></span> TRANSMITINDO AO VIVO';
+                statusText.classList.remove('opacity-50');
+                radialGlow.classList.remove('opacity-0');
+                playerCover.classList.remove('brightness-[0.2]', 'grayscale');
+                playerCover.classList.add('scale-110', 'brightness-75');
+                playerRing.classList.add('shadow-[0_0_100px_rgba(220,38,38,0.3)]');
+                
+                // Update Media Session
+                if ('mediaSession' in navigator) {
+                    navigator.mediaSession.metadata = new MediaMetadata({
+                        title: 'SACRAH PULSAR LIVE',
+                        artist: 'Radio LetsGo Pro v7.0',
+                        album: 'Criptografado #01',
+                        artwork: [
+                            { src: 'https://i.ibb.co/n8kgnmcP/logo-oficial.jpg', sizes: '512x512', type: 'image/jpeg' }
+                        ]
+                    });
+
+                    navigator.mediaSession.setActionHandler('play', () => {
+                        audio.play();
+                        isPlaying = true;
+                        updatePlayerUI();
+                    });
+                    navigator.mediaSession.setActionHandler('pause', () => {
+                        audio.pause();
+                        isPlaying = false;
+                        updatePlayerUI();
+                    });
+                }
+            } else {
+                playIcon.setAttribute('data-lucide', 'play');
+                statusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-600"></span> STREAM EM ESPERA';
+                statusText.classList.add('opacity-50');
+                radialGlow.classList.add('opacity-0');
+                playerCover.classList.add('brightness-[0.2]', 'grayscale');
+                playerCover.classList.remove('scale-110', 'brightness-75');
+                playerRing.classList.remove('shadow-[0_0_100px_rgba(220,38,38,0.3)]');
+            }
+            lucide.createIcons();
+        }
+
+        // --- VISUALIZER ---
+        function resizeCanvas() {
+            visualizer.width = visualizer.parentElement.clientWidth * 2;
+            visualizer.height = visualizer.parentElement.clientHeight * 2;
+        }
+
+        function startVisualizer() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioCtx.createAnalyser();
+                const source = audioCtx.createMediaElementSource(audio);
+                source.connect(analyser);
+                analyser.connect(audioCtx.destination);
+                analyser.fftSize = 256;
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+            }
+            renderVisualizer();
+        }
+
+        function renderVisualizer() {
+            if (!isPlaying || !analyser) return;
+            animationId = requestAnimationFrame(renderVisualizer);
+            analyser.getByteFrequencyData(dataArray);
+
+            ctx.clearRect(0, 0, visualizer.width, visualizer.height);
+            const barWidth = (visualizer.width / dataArray.length) * 2.5;
+            let x = 0;
+
+            for (let i = 0; i < dataArray.length; i++) {
+                const barHeight = (dataArray[i] / 255) * visualizer.height;
+                const r = Math.sin(0.1 * i + 0) * 127 + 128;
+                const g = Math.sin(0.1 * i + 2) * 127 + 128;
+                const b = Math.sin(0.1 * i + 4) * 127 + 128;
+                ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+                ctx.fillRect(x, visualizer.height - barHeight, barWidth, barHeight);
+                x += barWidth + 1;
+            }
+        }
+
+        // --- VOLUME ---
+        volumeSlider.addEventListener('input', (e) => {
+            volume = e.target.value;
+            applyVolume();
+        });
+
+        muteBtn.addEventListener('click', () => {
+            isMuted = !isMuted;
+            applyVolume();
+        });
+
+        function applyVolume() {
+            const v = isMuted ? 0 : volume / 100;
+            audio.volume = v;
+            volumeFill.style.width = (isMuted ? 0 : volume) + "%";
+            volumeValue.innerText = (isMuted ? 0 : volume) + "%";
+            volumeIcon.setAttribute('data-lucide', isMuted ? 'volume-x' : 'volume-2');
+            lucide.createIcons();
+        }
+
+        // --- CHAT ---
+        function sendChatMessage() {
+            const text = chatInput.value.trim();
+            if (!text || !user) return;
+            
+            // Local echo
+            const msg = {
+                id: Date.now(),
+                nickname: user.nickname,
+                photo: user.photo,
+                text: text.toUpperCase()
+            };
+            messages.push(msg);
+            renderMessages();
+            
+            // Redirect to WhatsApp
+            const waUrl = `https://wa.me/message/3IQTUCLVUNOEF1?text=${encodeURIComponent(text.toUpperCase())}`;
+            window.open(waUrl, '_blank');
+            
+            chatInput.value = "";
+        }
+
+        function renderMessages() {
+            if (messages.length === 0) return;
+            chatMessages.innerHTML = "";
+            messages.forEach(m => {
+                const div = document.createElement('div');
+                div.className = "flex gap-3 animate-in fade-in slide-in-from-bottom-2 duration-300";
+                div.innerHTML = `
+                   <div class="w-7 h-7 rounded-lg bg-slate-800 relative overflow-hidden border border-white/5 flex-shrink-0">
+                     <img src="${m.photo}" class="absolute inset-0 w-full h-full object-cover">
+                   </div>
+                   <div class="bg-white/5 p-3 rounded-tr-xl rounded-bl-xl rounded-br-xl text-xs flex-1">
+                      <p class="font-bold text-red-500 mb-1 text-[10px] uppercase">${m.nickname}</p>
+                      <p class="text-slate-300 text-[11px] leading-relaxed">${m.text}</p>
+                   </div>
+                `;
+                chatMessages.appendChild(div);
+            });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // --- NAVIGATION ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('btn-active'));
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('btn-active');
+        }
+
+        // --- REGISTRATION ---
+        const regForm = document.getElementById('regForm');
+        const photoInput = document.getElementById('photoInput');
+        const previewPhoto = document.getElementById('previewPhoto');
+        let selectedPhoto = "https://i.ibb.co/n8kgnmcP/logo-oficial.jpg";
+
+        photoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > 500 * 1024) { alert("IMAGE TOO LARGE!"); return; }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    selectedPhoto = ev.target.result;
+                    previewPhoto.src = selectedPhoto;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nickname = document.getElementById('nickInput').value.toUpperCase();
+            user = { nickname, photo: selectedPhoto };
+            localStorage.setItem('radio_v7_profile', JSON.stringify(user));
+            applyUser();
+            document.getElementById('regOverlay').classList.add('hidden');
+        });
+
+        function logout() {
+            localStorage.removeItem('radio_v7_profile');
+            location.reload();
+        }
+    </script>
+</body>
+</html>
